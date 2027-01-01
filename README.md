@@ -103,16 +103,16 @@
 ### Contribution Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MI-muhibul/MI-muhibul/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MI-muhibul/MI-muhibul/output/github-contribution-grid-snake.svg" />
-  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/MI-muhibul/MI-muhibul/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MI-muhibul/MI-muhibul/output/github-contribution-grid-snake-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MI-muhibul/MI-muhibul/output/github-contribution-grid-snake.svg?v=2" />
+  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/MI-muhibul/MI-muhibul/output/github-contribution-grid-snake-dark.svg?v=2" width="100%" />
 </picture>
 
 <details>
   <summary><strong>Under the Hood — Architecture &amp; Profile Automation</strong></summary>
   <br />
   <ul>
-    <li><strong>Self-Updating Profile Pipeline:</strong> Every graphic on this profile is custom-built. A daily GitHub Actions workflow runs a zero-dependency Node 20 script (<code>scripts/generate-metrics.mjs</code>) against the GitHub REST API to render live repo counts, language bytes, and recent deploys alongside the contribution snake onto the <code>output</code> branch.</li>
+    <li><strong>Self-Updating Profile Pipeline:</strong> Every graphic on this profile is custom-built. A daily GitHub Actions workflow runs zero-dependency Node 20 scripts (<code>scripts/generate-metrics.mjs</code> &amp; <code>scripts/generate-snake.mjs</code>) against the GitHub REST &amp; GraphQL APIs to render live repo telemetry and a custom growing wall-crash contribution snake onto the <code>output</code> branch.</li>
     <li><strong>Split-Service Full-Stack Apps:</strong> Projects like <strong>PixelMart</strong> and <strong>HEAVYRENT</strong> separate a Next.js App Router + TypeScript client on Vercel from a typed Express + MongoDB REST API service.</li>
     <li><strong>Auth &amp; Billing Workflows:</strong> Production flows built with <strong>Better Auth</strong>, stateless <strong>JWT / JOSE</strong> verification, <strong>Stripe</strong> payment intents/webhooks, and <strong>Recharts</strong> analytics.</li>
     <li><strong>Zero-JS Offline Engineering:</strong> <strong>EquityFlow</strong> delivers a bilingual (English / বাংলা) Khata ledger in pure PHP, MySQL, HTML/CSS, and Docker — engineered to run reliably with zero client-side JavaScript.</li>
