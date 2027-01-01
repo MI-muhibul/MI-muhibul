@@ -13,7 +13,7 @@ const PALETTES = {
     titleCol: '#F0F6FC',
     mutedCol: '#8B949E',
     headCol: '#D2A8FF',
-    bodyCols: ['#A371F7', '#8957E5', '#6E40C9'],
+    bodyCols: ['#9E70F3', '#8957E5'],
     crashCol: '#F85149',
     amberCol: '#D29922',
     overlayBg: 'rgba(13, 17, 23, 0.90)',
@@ -34,7 +34,7 @@ const PALETTES = {
     titleCol: '#1F2328',
     mutedCol: '#57606A',
     headCol: '#6639BA',
-    bodyCols: ['#8250DF', '#8957E5', '#A475F9'],
+    bodyCols: ['#8250DF', '#9A6CF0'],
     crashCol: '#CF222E',
     amberCol: '#9A6700',
     overlayBg: 'rgba(255, 255, 255, 0.92)',
@@ -372,7 +372,7 @@ function buildCornerKeyframes(points, totalSteps, crashPct, gridX, gridY, step) 
   const first = raw[0];
   const fx = +(gridX + first.c * step).toFixed(1);
   const fy = +(gridY + first.r * step).toFixed(1);
-  lines.push(`96% { transform: translate(${lx}px, ${ly}px); }`);
+  lines.push(`98.5% { transform: translate(${lx}px, ${ly}px); }`);
   lines.push(`100% { transform: translate(${fx}px, ${fy}px); }`);
   return lines.join(' ');
 }
@@ -390,7 +390,7 @@ function renderSnakeSvg(theme, plan) {
   const gridY = 52;
 
   const totalSteps = Math.max(1, path.length - 1);
-  const duration = Math.min(20, Math.max(14, Math.round(totalSteps * 0.08) + 4));
+  const duration = Math.min(22, Math.max(18, Math.round(totalSteps * 0.14) + 5));
   const crashPct = 76;
   const initialLen = 3;
   const maxRenderSegments = 36;
@@ -431,8 +431,9 @@ function renderSnakeSvg(theme, plan) {
     cssRules.push(`@keyframes ${moveName} { ${kf} }`);
 
     const isHead = k === 0;
-    const fill = isHead ? pal.headCol : pal.bodyCols[(k - 1) % pal.bodyCols.length];
-    const rx = isHead ? 4.5 : 3.5;
+    const isTailEnd = k >= Math.floor(renderCount * 0.75);
+    const fill = isHead ? pal.headCol : isTailEnd ? pal.bodyCols[1] : pal.bodyCols[0];
+    const rx = isHead ? 6 : 5;
 
     let animProp = `${moveName} ${duration}s linear infinite`;
 
@@ -459,8 +460,17 @@ function renderSnakeSvg(theme, plan) {
     }
 
     cssRules.push(`.s${k} { animation: ${animProp}; }`);
-    snakeRects.push(`<rect class="s${k}" x="0" y="0" width="${cell}" height="${cell}" rx="${rx}" fill="${fill}"/>`);
+    snakeRects.push(`<rect class="s${k}" x="-1" y="-1" width="16" height="16" rx="${rx}" fill="${fill}"/>`);
   }
+
+  cssRules.push(`
+    @keyframes snakeGroupVis {
+      0% { opacity: 0; }
+      1.5%, 94.5% { opacity: 1; }
+      97.5%, 100% { opacity: 0; }
+    }
+    .snake-group { animation: snakeGroupVis ${duration}s linear infinite; }
+  `);
 
   // Wall crash coordinates
   const crashX = +(gridX + crashPoint.c * step + cell / 2).toFixed(1);
@@ -550,7 +560,9 @@ function renderSnakeSvg(theme, plan) {
     <g clip-path="url(#arena-clip-${theme})">
       <rect x="${arenaX}" y="${arenaY}" width="${arenaW}" height="${arenaH}" fill="${pal.arenaBg}"/>
       ${cellRects.join('\n      ')}
-      ${snakeRects.join('\n      ')}
+      <g class="snake-group">
+        ${snakeRects.join('\n        ')}
+      </g>
 
       <!-- Crash shockwave & sparks -->
       <circle class="shock" cx="${crashX}" cy="${crashY}" r="4" fill="none" stroke="${pal.crashCol}"/>
