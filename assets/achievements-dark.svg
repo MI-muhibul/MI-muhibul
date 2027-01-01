@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 186" width="1200" height="186" role="img" aria-label="Milestones and Achievements">
+  <defs>
+    <style>
+      @keyframes pulse {
+        0%, 100% { r: 3.5; opacity: 0.75; }
+        50% { r: 7; opacity: 0; }
+      }
+      .ach-ring { animation: pulse 2.4s ease-out infinite; }
+    </style>
+    <radialGradient id="g-blue-d" cx="90%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#161B22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-amber-d" cx="90%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#D29922" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#161B22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green-d" cx="90%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#3FB950" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#161B22" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-cyan-d" cx="90%" cy="12%" r="60%">
+      <stop offset="0%" stop-color="#39C5CF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#161B22" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-1-d"><rect x="1" y="1" width="286" height="184" rx="14"/></clipPath>
+    <clipPath id="clip-2-d"><rect x="1" y="1" width="286" height="184" rx="14"/></clipPath>
+    <clipPath id="clip-3-d"><rect x="1" y="1" width="286" height="184" rx="14"/></clipPath>
+    <clipPath id="clip-4-d"><rect x="1" y="1" width="286" height="184" rx="14"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="186" fill="#0D1117"/>
+
+  <!-- Card 1: DEPLOYED -->
+  <g transform="translate(0, 0)">
+    <g clip-path="url(#clip-1-d)">
+      <rect x="1" y="1" width="286" height="184" fill="#161B22"/>
+      <rect x="1" y="1" width="286" height="184" fill="url(#g-blue-d)"/>
+    </g>
+    <rect x="1" y="1" width="286" height="184" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="20" y="20" width="38" height="38" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <circle cx="39" cy="39" r="9" fill="none" stroke="#58A6FF" stroke-width="1.5"/>
+    <ellipse cx="39" cy="39" rx="4" ry="9" fill="none" stroke="#58A6FF" stroke-width="1.5"/>
+    <line x1="30" y1="39" x2="48" y2="39" stroke="#58A6FF" stroke-width="1.5"/>
+    <circle class="ach-ring" cx="262" cy="30" r="3.5" fill="#58A6FF"/>
+    <circle cx="262" cy="30" r="3.5" fill="#58A6FF"/>
+    <text x="20" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#58A6FF">DEPLOYED</text>
+    <text x="20" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">4 Live Apps</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">Shipped full-stack apps</text>
+    <text x="20" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">live on Vercel &amp; Render</text>
+  </g>
+
+  <!-- Card 2: COMMERCE -->
+  <g transform="translate(304, 0)">
+    <g clip-path="url(#clip-2-d)">
+      <rect x="1" y="1" width="286" height="184" fill="#161B22"/>
+      <rect x="1" y="1" width="286" height="184" fill="url(#g-amber-d)"/>
+    </g>
+    <rect x="1" y="1" width="286" height="184" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="20" y="20" width="38" height="38" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <rect x="29" y="32" width="20" height="14" rx="2.5" fill="none" stroke="#D29922" stroke-width="1.5"/>
+    <line x1="29" y1="37" x2="49" y2="37" stroke="#D29922" stroke-width="1.5"/>
+    <circle class="ach-ring" cx="262" cy="30" r="3.5" fill="#D29922"/>
+    <circle cx="262" cy="30" r="3.5" fill="#D29922"/>
+    <text x="20" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#D29922">COMMERCE</text>
+    <text x="20" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Stripe &amp; Auth</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">Built billing, Better Auth</text>
+    <text x="20" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">&amp; Recharts analytics</text>
+  </g>
+
+  <!-- Card 3: IMPACT -->
+  <g transform="translate(608, 0)">
+    <g clip-path="url(#clip-3-d)">
+      <rect x="1" y="1" width="286" height="184" fill="#161B22"/>
+      <rect x="1" y="1" width="286" height="184" fill="url(#g-green-d)"/>
+    </g>
+    <rect x="1" y="1" width="286" height="184" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="20" y="20" width="38" height="38" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <rect x="31" y="29" width="16" height="20" rx="2" fill="none" stroke="#3FB950" stroke-width="1.5"/>
+    <line x1="35" y1="35" x2="43" y2="35" stroke="#3FB950" stroke-width="1.5"/>
+    <line x1="35" y1="40" x2="43" y2="40" stroke="#3FB950" stroke-width="1.5"/>
+    <line x1="35" y1="44" x2="40" y2="44" stroke="#3FB950" stroke-width="1.5"/>
+    <circle class="ach-ring" cx="262" cy="30" r="3.5" fill="#3FB950"/>
+    <circle cx="262" cy="30" r="3.5" fill="#3FB950"/>
+    <text x="20" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#3FB950">IMPACT</text>
+    <text x="20" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Zero-JS Ledger</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">Bilingual বাংলা/EN Khata</text>
+    <text x="20" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">app for local shops</text>
+  </g>
+
+  <!-- Card 4: AUTOMATION -->
+  <g transform="translate(912, 0)">
+    <g clip-path="url(#clip-4-d)">
+      <rect x="1" y="1" width="286" height="184" fill="#161B22"/>
+      <rect x="1" y="1" width="286" height="184" fill="url(#g-cyan-d)"/>
+    </g>
+    <rect x="1" y="1" width="286" height="184" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+    <rect x="20" y="20" width="38" height="38" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <polyline points="29,39 34,39 37,32 41,46 44,39 49,39" fill="none" stroke="#39C5CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="ach-ring" cx="262" cy="30" r="3.5" fill="#39C5CF"/>
+    <circle cx="262" cy="30" r="3.5" fill="#39C5CF"/>
+    <text x="20" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#39C5CF">AUTOMATION</text>
+    <text x="20" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">CI/CD Telemetry</text>
+    <text x="20" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">Self-updating Actions</text>
+    <text x="20" y="155" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">SVG metrics &amp; snake</text>
+  </g>
+</svg>
