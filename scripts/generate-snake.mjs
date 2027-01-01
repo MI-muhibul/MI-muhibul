@@ -101,6 +101,72 @@ async function fetchCalendar() {
   return weeks;
 }
 
+const DIRS = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+];
+
+function getOccupied(path, len) {
+  const occ = new Set();
+  const start = Math.max(0, path.length - len);
+  for (let i = start; i < path.length; i++) {
+    occ.add(`${path[i].c},${path[i].r}`);
+  }
+  return occ;
+}
+
+function floodCount(startC, startR, blockedSet, cols, rows) {
+  const visited = new Set([`${startC},${startR}`]);
+  const queue = [{ c: startC, r: startR }];
+  let head = 0;
+  while (head < queue.length) {
+    const cur = queue[head++];
+    for (const [dc, dr] of DIRS) {
+      const nc = cur.c + dc;
+      const nr = cur.r + dr;
+      if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+      const key = `${nc},${nr}`;
+      if (blockedSet.has(key) || visited.has(key)) continue;
+      visited.add(key);
+      queue.push({ c: nc, r: nr });
+    }
+  }
+  return visited.size;
+}
+
+function bfsNextStep(fromC, fromR, targetPredicate, blockedSet, cols, rows) {
+  const visited = new Set([`${fromC},${fromR}`]);
+  const queue = [];
+  for (const [dc, dr] of DIRS) {
+    const nc = fromC + dc;
+    const nr = fromR + dr;
+    if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+    const key = `${nc},${nr}`;
+    if (blockedSet.has(key) || visited.has(key)) continue;
+    const first = { c: nc, r: nr };
+    if (targetPredicate(nc, nr)) return first;
+    visited.add(key);
+    queue.push({ c: nc, r: nr, first });
+  }
+  let head = 0;
+  while (head < queue.length) {
+    const cur = queue[head++];
+    for (const [dc, dr] of DIRS) {
+      const nc = cur.c + dc;
+      const nr = cur.r + dr;
+      if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+      const key = `${nc},${nr}`;
+      if (blockedSet.has(key) || visited.has(key)) continue;
+      if (targetPredicate(nc, nr)) return cur.first;
+      visited.add(key);
+      queue.push({ c: nc, r: nr, first: cur.first });
+    }
+  }
+  return null;
+}
+
 function buildSnakePlan(weeks) {
   const cols = weeks.length;
   const rows = 7;
@@ -151,52 +217,110 @@ function buildSnakePlan(weeks) {
   };
   checkEat(curC, curR, 0);
 
-  while (remaining.size > 0) {
-    let best = null;
-    let bestDist = Infinity;
-    for (const key of remaining) {
-      const [tc, tr] = key.split(',').map(Number);
-      const dist = Math.abs(tc - curC) + Math.abs(tr - curR);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = { c: tc, r: tr };
+  while (remaining.size > 0 && path.length < 450) {
+    const curLen = Math.min(36, 3 + birthSteps.length);
+    const blocked = getOccupied(path, curLen);
+    let chosen = bfsNextStep(
+      curC,
+      curR,
+      (c, r) => remaining.has(`${c},${r}`),
+      blocked,
+      cols,
+      rows
+    );
+
+    if (chosen) {
+      const willEat = remaining.has(`${chosen.c},${chosen.r}`);
+      if (!(remaining.size === 1 && willEat)) {
+        const nextLen = Math.min(36, 3 + birthSteps.length + (willEat ? 1 : 0));
+        const nextBlocked = getOccupied([...path, chosen], nextLen);
+        const space = floodCount(chosen.c, chosen.r, nextBlocked, cols, rows);
+        if (space < Math.min(nextLen, 18)) {
+          chosen = null;
+        }
       }
     }
-    while (curC !== best.c) {
-      curC += curC < best.c ? 1 : -1;
-      path.push({ c: curC, r: curR });
-      checkEat(curC, curR, path.length - 1);
-    }
-    while (curR !== best.r) {
-      curR += curR < best.r ? 1 : -1;
-      path.push({ c: curC, r: curR });
-      checkEat(curC, curR, path.length - 1);
-    }
-  }
 
-  // After eating all contributions, drive straight into an arena wall (>= 3 cells away if possible)
-  const wallCandidates = [
-    { dir: 'top', dist: curR + 1, dc: 0, dr: -1, endC: curC, endR: -0.38 },
-    { dir: 'bottom', dist: rows - curR, dc: 0, dr: 1, endC: curC, endR: rows - 0.62 },
-    { dir: 'left', dist: curC + 1, dc: -1, dr: 0, endC: -0.38, endR: curR },
-    { dir: 'right', dist: cols - curC, dc: 1, dr: 0, endC: cols - 0.62, endR: curR },
-  ];
-  const farEnough = wallCandidates.filter((w) => w.dist >= 3);
-  const pool = farEnough.length ? farEnough : wallCandidates;
-  pool.sort((a, b) => a.dist - b.dist);
-  const wall = pool[0];
+    if (!chosen) {
+      let bestNeighbor = null;
+      let bestSpace = -1;
+      for (const [dc, dr] of DIRS) {
+        const nc = curC + dc;
+        const nr = curR + dr;
+        if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+        const key = `${nc},${nr}`;
+        if (blocked.has(key)) continue;
+        const nextBlocked = getOccupied([...path, { c: nc, r: nr }], curLen);
+        const space = floodCount(nc, nr, nextBlocked, cols, rows);
+        if (space > bestSpace) {
+          bestSpace = space;
+          bestNeighbor = { c: nc, r: nr };
+        }
+      }
+      chosen = bestNeighbor;
+    }
 
-  while (
-    (wall.dc === 1 && curC < cols - 1) ||
-    (wall.dc === -1 && curC > 0) ||
-    (wall.dr === 1 && curR < rows - 1) ||
-    (wall.dr === -1 && curR > 0)
-  ) {
-    curC += wall.dc;
-    curR += wall.dr;
+    if (!chosen) break;
+    curC = chosen.c;
+    curR = chosen.r;
     path.push({ c: curC, r: curR });
+    checkEat(curC, curR, path.length - 1);
   }
-  path.push({ c: wall.endC, r: wall.endR });
+
+  // After eating all contributions, navigate to the nearest arena boundary without self-collision
+  const curLenFinal = Math.min(36, 3 + birthSteps.length);
+  const isBoundary = (c, r) => c === 0 || c === cols - 1 || r === 0 || r === rows - 1;
+  let wallSteps = 0;
+  while (!isBoundary(curC, curR) && wallSteps < 60) {
+    const blocked = getOccupied(path, curLenFinal);
+    let next = bfsNextStep(curC, curR, isBoundary, blocked, cols, rows);
+    if (!next) {
+      let bestSpace = -1;
+      for (const [dc, dr] of DIRS) {
+        const nc = curC + dc;
+        const nr = curR + dr;
+        if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
+        if (blocked.has(`${nc},${nr}`)) continue;
+        const space = floodCount(nc, nr, getOccupied([...path, { c: nc, r: nr }], curLenFinal), cols, rows);
+        if (space > bestSpace) {
+          bestSpace = space;
+          next = { c: nc, r: nr };
+        }
+      }
+    }
+    if (!next) break;
+    curC = next.c;
+    curR = next.r;
+    path.push({ c: curC, r: curR });
+    wallSteps++;
+  }
+
+  let endC = curC;
+  let endR = curR;
+  if (curR === 0) endR = -0.38;
+  else if (curR === rows - 1) endR = rows - 0.62;
+  else if (curC === 0) endC = -0.38;
+  else endC = cols - 0.62;
+  path.push({ c: endC, r: endR });
+
+  // Verify zero self-collisions across all grid steps
+  const birthSet = new Set(birthSteps);
+  let simLen = 3;
+  let collisions = 0;
+  for (let s = 1; s < path.length - 1; s++) {
+    const head = path[s];
+    const start = Math.max(0, s - (simLen - 1));
+    for (let b = start; b < s; b++) {
+      if (path[b].c === head.c && path[b].r === head.r) {
+        collisions++;
+      }
+    }
+    if (birthSet.has(s) && simLen < 36) simLen++;
+  }
+  console.log(`Self-collisions: ${collisions}`);
+  if (collisions > 0) {
+    throw new Error(`Detected ${collisions} self-collisions in snake path!`);
+  }
 
   return {
     cols,
@@ -204,8 +328,8 @@ function buildSnakePlan(weeks) {
     grid,
     path,
     birthSteps,
-    totalEaten: active.length,
-    crashPoint: { c: wall.endC, r: wall.endR },
+    totalEaten: active.length - remaining.size,
+    crashPoint: { c: endC, r: endR },
   };
 }
 
@@ -266,7 +390,7 @@ function renderSnakeSvg(theme, plan) {
   const gridY = 52;
 
   const totalSteps = Math.max(1, path.length - 1);
-  const duration = Math.min(16, Math.max(12, Math.round(totalSteps * 0.08) + 4));
+  const duration = Math.min(20, Math.max(14, Math.round(totalSteps * 0.08) + 4));
   const crashPct = 76;
   const initialLen = 3;
   const maxRenderSegments = 36;
