@@ -21,13 +21,10 @@ jobs:
         with:
           node-version: 20
 
-      - name: generate github-contribution-grid-snake.svg
-        uses: platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+      - name: generate custom growing wall-crash snake SVGs
+        run: node scripts/generate-snake.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: generate live telemetry metrics SVGs
         run: node scripts/generate-metrics.mjs
