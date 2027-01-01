@@ -134,9 +134,11 @@ function buildSnakePlan(weeks) {
   }
 
   const remaining = new Set(active.map((d) => `${d.c},${d.r}`));
-  const path = [{ c: 0, r: 0 }];
-  let curC = 0;
-  let curR = 0;
+  const minCol = Math.min(...active.map((d) => d.c));
+  const firstInMin = active.find((d) => d.c === minCol) || active[0];
+  let curC = Math.max(0, minCol - 5);
+  let curR = firstInMin.r;
+  const path = [{ c: curC, r: curR }];
   const birthSteps = [];
 
   const checkEat = (c, r, stepIdx) => {
@@ -147,7 +149,7 @@ function buildSnakePlan(weeks) {
       birthSteps.push(stepIdx);
     }
   };
-  checkEat(0, 0, 0);
+  checkEat(curC, curR, 0);
 
   while (remaining.size > 0) {
     let best = null;
@@ -172,15 +174,17 @@ function buildSnakePlan(weeks) {
     }
   }
 
-  // After eating all contributions, drive straight into the nearest arena wall
+  // After eating all contributions, drive straight into an arena wall (>= 3 cells away if possible)
   const wallCandidates = [
     { dir: 'top', dist: curR + 1, dc: 0, dr: -1, endC: curC, endR: -0.38 },
     { dir: 'bottom', dist: rows - curR, dc: 0, dr: 1, endC: curC, endR: rows - 0.62 },
     { dir: 'left', dist: curC + 1, dc: -1, dr: 0, endC: -0.38, endR: curR },
     { dir: 'right', dist: cols - curC, dc: 1, dr: 0, endC: cols - 0.62, endR: curR },
   ];
-  wallCandidates.sort((a, b) => a.dist - b.dist);
-  const wall = wallCandidates[0];
+  const farEnough = wallCandidates.filter((w) => w.dist >= 3);
+  const pool = farEnough.length ? farEnough : wallCandidates;
+  pool.sort((a, b) => a.dist - b.dist);
+  const wall = pool[0];
 
   while (
     (wall.dc === 1 && curC < cols - 1) ||
@@ -210,27 +214,20 @@ function buildCornerKeyframes(points, totalSteps, crashPct, gridX, gridY, step) 
   const raw = [];
   for (let s = 0; s <= totalSteps; s++) {
     const p = points(s);
-    const isCorner =
-      s === 0 ||
-      s === totalSteps ||
-      points(s - 1).c !== p.c ||
-      points(s - 1).r !== p.r ||
-      points(s + 1).c !== p.c ||
-      points(s + 1).r !== p.r;
-    if (isCorner) {
-      // Keep only actual direction changes or endpoints
-      if (raw.length >= 2) {
-        const a = raw[raw.length - 2];
-        const b = raw[raw.length - 1];
-        const collinear =
-          (a.c === b.c && b.c === p.c) || (a.r === b.r && b.r === p.r);
-        if (collinear && s !== totalSteps) {
-          raw[raw.length - 1] = { s, c: p.c, r: p.r };
-          continue;
-        }
+    if (raw.length >= 2) {
+      const a = raw[raw.length - 2];
+      const b = raw[raw.length - 1];
+      const dc1 = b.c - a.c, dr1 = b.r - a.r, ds1 = b.s - a.s;
+      const dc2 = p.c - b.c, dr2 = p.r - b.r, ds2 = p.s - b.s;
+      const stationary = dc1 === 0 && dr1 === 0 && dc2 === 0 && dr2 === 0;
+      const moving = (dc1 !== 0 || dr1 !== 0) && (dc2 !== 0 || dr2 !== 0);
+      const sameVel = moving && dc1 * ds2 === dc2 * ds1 && dr1 * ds2 === dr2 * ds1;
+      if ((stationary || sameVel) && s !== totalSteps) {
+        raw[raw.length - 1] = { s, c: p.c, r: p.r };
+        continue;
       }
-      raw.push({ s, c: p.c, r: p.r });
     }
+    raw.push({ s, c: p.c, r: p.r });
   }
 
   const dedup = new Map();
@@ -269,7 +266,7 @@ function renderSnakeSvg(theme, plan) {
   const gridY = 52;
 
   const totalSteps = Math.max(1, path.length - 1);
-  const duration = Math.min(26, Math.max(14, Math.round(totalSteps * 0.08) + 5));
+  const duration = Math.min(16, Math.max(12, Math.round(totalSteps * 0.08) + 4));
   const crashPct = 76;
   const initialLen = 3;
   const maxRenderSegments = 36;
@@ -323,16 +320,18 @@ function renderSnakeSvg(theme, plan) {
     } else if (k >= initialLen) {
       const bStep = birthSteps[k - initialLen] ?? 0;
       const bPct = +((bStep / totalSteps) * crashPct).toFixed(3);
-      const bPre = Math.max(0.001, +(bPct - 0.05).toFixed(3));
       const visName = `v${k}`;
-      cssRules.push(
-        `@keyframes ${visName} { 0%, ${bPre}% { opacity: 0; } ${bPct}%, 95.5% { opacity: 1; } 98%, 100% { opacity: 0; } }`
-      );
+      if (bPct <= 0.05) {
+        cssRules.push(
+          `@keyframes ${visName} { 0%, 95.5% { opacity: 1; } 98%, 100% { opacity: 0; } }`
+        );
+      } else {
+        const bPre = +(bPct - 0.05).toFixed(3);
+        cssRules.push(
+          `@keyframes ${visName} { 0%, ${bPre}% { opacity: 0; } ${bPct}%, 95.5% { opacity: 1; } 98%, 100% { opacity: 0; } }`
+        );
+      }
       animProp += `, ${visName} ${duration}s linear infinite`;
-    } else {
-      cssRules.push(
-        `@keyframes baseVis { 0%, 95.5% { opacity: 1; } 98%, 100% { opacity: 1; } }`
-      );
     }
 
     cssRules.push(`.s${k} { animation: ${animProp}; }`);
