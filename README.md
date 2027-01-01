@@ -70,6 +70,16 @@
 
 ---
 
+### Milestones & Achievements
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/achievements-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/achievements-light.svg" />
+  <img alt="Milestones and Achievements" src="./assets/achievements-dark.svg" width="100%" />
+</picture>
+
+---
+
 ### Live Telemetry
 
 <picture>
