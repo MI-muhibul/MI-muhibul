@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Md Muhibul Islam Abir - Full-Stack Developer">
+  <defs>
+    <pattern id="grid-light" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#EAECEF" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow-light" cx="84%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#0969DA" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#0969DA" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#F6F8FA" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card-clip-light">
+      <rect x="16" y="16" width="1168" height="248" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="280" fill="#FFFFFF"/>
+  <g clip-path="url(#card-clip-light)">
+    <rect x="16" y="16" width="1168" height="248" fill="#F6F8FA"/>
+    <rect x="16" y="16" width="1168" height="248" fill="url(#grid-light)" opacity="0.75"/>
+    <rect x="16" y="16" width="1168" height="248" fill="url(#glow-light)"/>
+  </g>
+  <rect x="16" y="16" width="1168" height="248" rx="14" fill="none" stroke="#D0D7DE" stroke-width="1.2"/>
+
+  <!-- Status pill -->
+  <rect x="52" y="44" width="276" height="26" rx="13" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+  <circle cx="68" cy="57" r="4" fill="#1A7F37"/>
+  <text x="80" y="61" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1" fill="#57606A">OPEN TO FULL-STACK OPPORTUNITIES</text>
+
+  <!-- Name & Subtitle -->
+  <text x="52" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8" fill="#1F2328">Md Muhibul Islam Abir</text>
+  <text x="52" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#57606A">Full-Stack Developer · Production Web Apps, Marketplaces &amp; APIs</text>
+
+  <!-- Bottom tech chips -->
+  <g transform="translate(52, 196)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" fill="#1F2328">
+    <rect x="0" y="0" width="72" height="30" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="36" y="19" text-anchor="middle">Next.js</text>
+
+    <rect x="82" y="0" width="96" height="30" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="130" y="19" text-anchor="middle">TypeScript</text>
+
+    <rect x="188" y="0" width="74" height="30" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="225" y="19" text-anchor="middle">Node.js</text>
+
+    <rect x="272" y="0" width="78" height="30" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="311" y="19" text-anchor="middle">MongoDB</text>
+
+    <rect x="360" y="0" width="68" height="30" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="394" y="19" text-anchor="middle">Stripe</text>
+
+    <rect x="438" y="0" width="68" height="30" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <text x="472" y="19" text-anchor="middle">Docker</text>
+  </g>
+
+  <!-- Right-side mini architecture card -->
+  <g transform="translate(830, 44)">
+    <rect x="0" y="0" width="318" height="192" rx="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
+    <circle cx="18" cy="18" r="4" fill="#D0D7DE"/>
+    <circle cx="32" cy="18" r="4" fill="#D0D7DE"/>
+    <circle cx="46" cy="18" r="4" fill="#D0D7DE"/>
+    <text x="300" y="22" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#57606A">@MI-muhibul</text>
+    <line x1="0" y1="34" x2="318" y2="34" stroke="#EAECEF" stroke-width="1"/>
+
+    <!-- Layer 1: Client -->
+    <rect x="18" y="48" width="282" height="34" rx="7" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <circle cx="34" cy="65" r="3.5" fill="#0969DA"/>
+    <text x="48" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#1F2328">Client</text>
+    <text x="286" y="69" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#57606A">Next.js App Router</text>
+
+    <!-- Connector -->
+    <line x1="159" y1="82" x2="159" y2="94" stroke="#D0D7DE" stroke-width="1.5"/>
+
+    <!-- Layer 2: API -->
+    <rect x="18" y="94" width="282" height="34" rx="7" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <circle cx="34" cy="111" r="3.5" fill="#8250DF"/>
+    <text x="48" y="115" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#1F2328">API</text>
+    <text x="286" y="115" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#57606A">Express + Better Auth</text>
+
+    <!-- Connector -->
+    <line x1="159" y1="128" x2="159" y2="140" stroke="#D0D7DE" stroke-width="1.5"/>
+
+    <!-- Layer 3: Data -->
+    <rect x="18" y="140" width="282" height="34" rx="7" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+    <circle cx="34" cy="157" r="3.5" fill="#1A7F37"/>
+    <text x="48" y="161" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#1F2328">Data</text>
+    <text x="286" y="161" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#57606A">MongoDB · Stripe</text>
+  </g>
+</svg>
