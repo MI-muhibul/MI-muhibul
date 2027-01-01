@@ -15,45 +15,52 @@
 
 ### Selected Work
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>PixelMart</strong><br />
-      <sub>Digital product marketplace with storefront, role-based auth &amp; REST API.</sub><br /><br />
-      <code>Next.js</code> <code>TypeScript</code> <code>Tailwind</code> <code>Express</code> <code>MongoDB</code> <code>Better Auth</code><br /><br />
-      <a href="https://pixelmart-client-umber.vercel.app">Live ↗</a> &nbsp;·&nbsp;
-      <a href="https://github.com/MI-muhibul/pixelmart-client">Client</a> &nbsp;·&nbsp;
-      <a href="https://github.com/MI-muhibul/pixelmart-server">Server</a>
-    </td>
-    <td width="50%" valign="top">
-      <strong>HEAVYRENT</strong><br />
-      <sub>Industrial heavy equipment rental platform with Stripe payments, booking flows &amp; analytics.</sub><br /><br />
-      <code>Next.js</code> <code>TypeScript</code> <code>Express</code> <code>MongoDB</code> <code>Stripe</code> <code>Recharts</code><br /><br />
-      <a href="https://rental-client-kohl.vercel.app">Live ↗</a> &nbsp;·&nbsp;
-      <a href="https://github.com/MI-muhibul/Rental_Client">Client</a> &nbsp;·&nbsp;
-      <a href="https://github.com/MI-muhibul/Rental_Server">Server</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>EquityFlow</strong><br />
-      <sub>Bilingual (English / বাংলা) digital Khata ledger for small shops — zero-JS &amp; Dockerized.</sub><br /><br />
-      <code>PHP</code> <code>MySQL</code> <code>Docker</code> <code>HTML/CSS</code><br /><br />
-      <a href="https://equityflow-web.onrender.com">Live ↗</a> &nbsp;·&nbsp;
-      <a href="https://github.com/MI-muhibul/EquityFlow">Repo</a>
-    </td>
-    <td width="50%" valign="top">
-      <strong>Good Neighbors</strong><br />
-      <sub>Community events web application &amp; REST API.</sub><br /><br />
-      <code>Next.js</code> <code>TypeScript</code> <code>Express</code><br /><br />
-      <a href="https://assignment8-flax.vercel.app">Live ↗</a> &nbsp;·&nbsp;
-      <a href="https://github.com/MI-muhibul/Assignment8">Client</a> &nbsp;·&nbsp;
-      <a href="https://github.com/MI-muhibul/Assignment8-server">Server</a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://pixelmart-client-umber.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-pixelmart-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-pixelmart-light.svg" />
+      <img alt="PixelMart" src="./assets/card-pixelmart-dark.svg" width="49%" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://rental-client-kohl.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-heavyrent-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-heavyrent-light.svg" />
+      <img alt="HEAVYRENT" src="./assets/card-heavyrent-dark.svg" width="49%" />
+    </picture>
+  </a>
+</p>
 
-<sub>Also built: <a href="https://github.com/MI-muhibul/FileSharingSystem"><strong>FileSharingSystem</strong></a> — Desktop networked file-sharing application with Python GUI.</sub>
+<p align="center">
+  <a href="https://equityflow-web.onrender.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-equityflow-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-equityflow-light.svg" />
+      <img alt="EquityFlow" src="./assets/card-equityflow-dark.svg" width="49%" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://assignment8-flax.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-goodneighbors-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-goodneighbors-light.svg" />
+      <img alt="Good Neighbors" src="./assets/card-goodneighbors-dark.svg" width="49%" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <sub>
+    <strong>Repos:</strong>
+    PixelMart (<a href="https://github.com/MI-muhibul/pixelmart-client">Client</a> · <a href="https://github.com/MI-muhibul/pixelmart-server">Server</a>) ·
+    HEAVYRENT (<a href="https://github.com/MI-muhibul/Rental_Client">Client</a> · <a href="https://github.com/MI-muhibul/Rental_Server">Server</a>) ·
+    <a href="https://github.com/MI-muhibul/EquityFlow">EquityFlow</a> ·
+    Good Neighbors (<a href="https://github.com/MI-muhibul/Assignment8">Client</a> · <a href="https://github.com/MI-muhibul/Assignment8-server">Server</a>) ·
+    <a href="https://github.com/MI-muhibul/FileSharingSystem">FileSharingSystem</a>
+  </sub>
+</p>
 
 ---
 
